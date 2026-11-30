@@ -20,7 +20,8 @@ p.note{margin:0 0 20px;text-align:center;color:var(--muted);font-size:.92rem}
 .adm-name{margin:6px 0 0;font-weight:700;font-size:1.12rem;line-height:1.2;color:#111827}
 .adm-meta{margin:6px 0 0;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#374151}
 .adm-photo{width:118px;height:118px;margin:14px auto 0;border-radius:50%;background:linear-gradient(160deg,#8DBBEA,#2F66AE);border:5px solid #fff;box-shadow:0 8px 18px rgba(11,42,91,.18);display:grid;place-items:center;color:#fff;font:700 2.2rem var(--body);letter-spacing:.02em}
-.adm-photo-cut{height:0}
+.adm-photo{position:relative;overflow:hidden}
+.adm-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .adm-body{display:grid;gap:8px;padding:2px 6px 4px}
 .adm-uni-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .adm-uni{margin:0;font-weight:700;font-size:1rem;line-height:1.25;color:var(--navy)}
@@ -35,7 +36,7 @@ p.note{margin:0 0 20px;text-align:center;color:var(--muted);font-size:.92rem}
 </head>
 <body>
 <h1>UK Top Admits 2025</h1>
-<p class="note">One card per student. Scholarship amounts are highlighted. Photos are placeholders until consent is confirmed.</p>
+<p class="note">One card per student. Scholarship amounts are highlighted. Photos are cropped from the UK Top Admits 2025 poster.</p>
 <div class="grid" id="grid"></div>
 
 <script>
@@ -72,7 +73,7 @@ document.getElementById("grid").innerHTML = ADMITS.map(function (a, i) {
       '<p class="adm-cong">Congratulations</p>' +
       '<p class="adm-name">' + esc(a.name) + '</p>' +
       '<p class="adm-meta">' + esc(a.college) + ' • UK ADMIT 2025</p>' +
-      '<div class="adm-photo" aria-hidden="true">' + initials(a.name) + '</div>' +
+      '<div class="adm-photo">' + initials(a.name) + '<img src="assets/admits/admit-' + String(i + 1).padStart(2, "0") + '.jpg" alt="Photo of ' + esc(a.name) + '" onerror="this.remove()"></div>' +
     '</div>' +
     '<div class="adm-body">' +
       '<div class="adm-uni-row"><p class="adm-uni">' + esc(a.uni) + '</p><span class="adm-rank">Rank ' + a.rank + '</span></div>' +
