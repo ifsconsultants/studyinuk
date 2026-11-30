@@ -63,8 +63,6 @@ section{padding:56px 0;scroll-margin-top:84px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 1.05rem var(--body);padding:15px 26px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;min-height:52px;transition:transform .15s,background .15s}
 .btn-cta{background:var(--accent);color:var(--navy-deep);box-shadow:0 6px 16px rgba(230,174,15,.35)}
 .btn-cta:hover{background:var(--accent-dark);transform:translateY(-1px)}
-.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
-.btn-ghost:hover{background:rgba(255,255,255,.12)}
 .btn-block{width:100%}
 
 /* Header */
@@ -93,19 +91,61 @@ section{padding:56px 0;scroll-margin-top:84px}
 @media (min-width:820px){.header-phone .ph-txt{display:block}}
 .site-header .btn{padding:10px 18px;min-height:44px;font-size:.95rem}
 
-/* Hero */
-.hero{background:linear-gradient(160deg,var(--navy-deep),var(--navy) 55%,#17479A);color:#fff;padding:44px 0 56px}
-.hero h1{color:#fff}
-.hero h1 span{color:var(--accent)}
-.hero .sub{font-size:1.2rem;color:#DCE6F7;max-width:54ch}
-.hero-grid{display:grid;gap:36px}
-@media (min-width:900px){.hero{padding:72px 0 84px}.hero-grid{grid-template-columns:1.05fr .95fr;align-items:start;gap:56px}}
-.badge{display:inline-block;background:rgba(255,199,44,.16);color:var(--accent);border:1px solid rgba(255,199,44,.5);padding:6px 14px;border-radius:999px;font-weight:700;font-size:.9rem;margin-bottom:18px}
+/* Hero (scroll-driven, centred) */
+.hs{position:relative;padding:0;overflow-x:clip;background:linear-gradient(180deg,#EAF1FC 0%,var(--bg) 58%,#fff 100%)}
+.hs-stage{position:relative;height:250vh}
+.hs-sticky{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);min-height:540px;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.4vh,22px);padding:18px 0 14px}
+@media (min-width:900px){.hs-stage{height:290vh}}
+.hs-copy{text-align:center;display:flex;flex-direction:column;align-items:center}
+.hs-copy h1{font-size:clamp(1.9rem,4.2vw,3rem);max-width:24ch;margin-bottom:.3em}
+.hs-copy h1 span{background:linear-gradient(transparent 60%,rgba(255,199,44,.6) 60%);padding:0 .08em;border-radius:4px}
+.hs-sub{font-size:1.05rem;color:var(--muted);max-width:52ch;margin:0 0 1em}
+.hs-pill{display:inline-block;background:#FFF1C2;color:var(--navy);border:1px solid rgba(230,174,15,.55);padding:6px 16px;border-radius:999px;font-weight:700;font-size:.88rem;margin-bottom:12px}
+.hs-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.hs-ctas .btn{min-height:50px;padding:13px 24px}
+@media (max-width:640px){.hs-ctas{flex-wrap:nowrap;gap:8px}.hs-ctas .btn{padding:12px 14px;font-size:.95rem;min-height:46px;white-space:nowrap}.hs-doodle{display:none}.hs-sub{font-size:1rem}}
+.btn-line{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn-line:hover{background:var(--navy);color:#fff}
+.hs-arrow{display:inline-block;transition:transform .35s var(--ease)}
+.btn-cta:hover .hs-arrow{transform:translateX(4px)}
+.hs-viewport{position:relative;flex:1;min-height:0;display:flex;align-items:center;overflow:hidden}
+.hs-doodle{position:absolute;left:max(4%,calc(50% - 560px));top:-6px;opacity:.9;pointer-events:none}
+.hs-track{display:flex;align-items:center;gap:clamp(14px,2vw,24px);padding:10px 40vw 22px 20px;will-change:transform}
+.hs-foot{display:flex;flex-direction:column;align-items:center;gap:8px}
+.hs-progress{width:min(240px,60vw);height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.hs-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--accent));border-radius:4px}
+.hs-hint{margin:0;font-size:.85rem;color:var(--muted);font-weight:600}
+.hs-stats{padding:0 0 clamp(40px,6vw,64px)}
+.hs-stats-grid{grid-template-columns:repeat(3,1fr);background:var(--blue-soft);border-radius:20px;padding:26px 10px;text-align:center;display:grid;gap:8px}
+.hs-stats-grid b{display:block;font:700 clamp(1.7rem,4vw,2.4rem) var(--head);color:var(--navy);line-height:1.1}
+.hs-stats-grid span{font-size:.9rem;color:var(--muted);display:block;padding:0 6px}
+
+/* Congratulation cards (modelled on the sample card) */
+.cc{flex:none;width:clamp(200px,19vw,240px);aspect-ratio:10/11;background:#fff;border:1px solid var(--line);border-radius:24px;padding:10px;display:flex;flex-direction:column;box-shadow:0 22px 46px rgba(11,42,91,.16);transform-origin:50% 60%;will-change:transform}
+.cc-top{flex:1;min-height:0;background:#F2F4F8;border-radius:17px;padding:16px 12px 0;text-align:center;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.cc-cong{margin:0;font:700 clamp(1.25rem,2.1vw,1.6rem)/1.1 var(--body);color:#111827}
+.cc-name{margin:6px 0 0;font:700 clamp(.98rem,1.5vw,1.1rem)/1.2 var(--body);color:#111827}
+.cc-meta{margin:6px 0 0;font:600 .72rem/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#374151}
+.cc-photo{position:relative;flex:1;min-height:0;width:calc(100% + 24px);margin:8px -12px 0;overflow:hidden}
+.cc-tower{position:absolute;left:8%;bottom:8%;height:82%;width:auto;opacity:.5}
+.cc-person{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);height:94%;width:auto}
+.cc-bottom{padding:12px 6px 6px;display:grid;gap:8px}
+.cc-uni{margin:0;font:700 .98rem/1.2 var(--body);color:var(--navy)}
+.cc-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cc-course{margin:0;font-size:.92rem;color:#111827;line-height:1.25}
+.cc-flag{flex:none;display:block}
+.cc-flag svg{width:46px;height:auto;display:block;border-radius:4px;border:1px solid #111827}
+.cc-award{justify-self:start;background:#DDEBFB;color:var(--navy);font-weight:700;font-size:.84rem;padding:5px 12px;border-radius:999px}
+
+/* Enquiry section */
+.enq-grid{display:grid;gap:36px;align-items:start}
+@media (min-width:900px){.enq-grid{grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:64px}}
+.enq-copy h2{font-size:clamp(1.7rem,4vw,2.4rem)}
 .trust{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px}
 .trust li{display:flex;gap:10px;align-items:flex-start}
 .trust svg{flex:none;margin-top:4px}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
-@media (min-width:900px){.hero-ctas .btn-cta{display:none}}
+.enq-copy .trust{margin:22px 0 0}
+.enq-copy .trust li{color:var(--ink)}
 
 /* Form */
 .form-card{background:#fff;color:var(--ink);border-radius:18px;padding:24px 20px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
@@ -293,25 +333,17 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}
 .header-phone:hover .ph-ico svg{transform:rotate(-12deg) scale(1.1)}
 
 /* Hero: animated light, entrance */
-.hero{position:relative;overflow:hidden;isolation:isolate}
-.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none}
-.hero::before{width:520px;height:520px;left:-160px;top:-180px;background:#2D6FD6;animation:float-a 18s ease-in-out infinite alternate}
-.hero::after{width:420px;height:420px;right:-120px;bottom:-200px;background:rgba(255,199,44,.55);animation:float-b 22s ease-in-out infinite alternate}
-@keyframes float-a{to{transform:translate(120px,80px) scale(1.15)}}
-@keyframes float-b{to{transform:translate(-100px,-60px) scale(1.1)}}
-.badge{position:relative;padding-left:30px}
-.badge::before{content:"";position:absolute;left:13px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(255,199,44,.7);animation:pulse 2s infinite}
+.hs-pill::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--accent);vertical-align:middle;box-shadow:0 0 0 0 rgba(255,199,44,.7);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,199,44,0)}100%{box-shadow:0 0 0 0 rgba(255,199,44,0)}}
-.motion .hero-grid>div:first-child>*{animation:rise .9s var(--ease) both}
-.motion .hero-grid>div:first-child>:nth-child(2){animation-delay:.08s}
-.motion .hero-grid>div:first-child>:nth-child(3){animation-delay:.16s}
-.motion .hero-grid>div:first-child>:nth-child(4){animation-delay:.24s}
-.motion .hero-grid>div:first-child>:nth-child(5){animation-delay:.32s}
-.motion .hero-grid>div:first-child>:nth-child(6){animation-delay:.4s}
+.motion .hs-copy>*{animation:rise .9s var(--ease) both}
+.motion .hs-copy>:nth-child(2){animation-delay:.08s}
+.motion .hs-copy>:nth-child(3){animation-delay:.16s}
+.motion .hs-copy>:nth-child(4){animation-delay:.24s}
+.motion .hs-copy>:nth-child(5){animation-delay:.32s}
 .motion .form-card{animation:rise-card 1s .2s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
 @keyframes rise-card{from{opacity:0;transform:translateY(40px) scale(.97)}}
-.hero h1 span{background:linear-gradient(90deg,var(--accent),#FFE08A,var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 6s linear infinite}
+.hs-copy h1 span{animation:sheen 6s linear infinite}
 @keyframes sheen{to{background-position:-200% 0}}
 .trust li svg{transition:transform .4s var(--ease-spring)}
 .trust li:hover svg{transform:scale(1.2) rotate(-8deg)}
@@ -365,7 +397,12 @@ details .ans{overflow:hidden}
 .motion .reveal.in{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){
-  .hero::before,.hero::after,.badge::before,.wa::after,.hero h1 span{animation:none}
+  .hs-pill::before,.wa::after,.hs-copy h1 span{animation:none}
+  .hs-stage{height:auto}
+  .hs-sticky{position:static;height:auto;min-height:0;padding:56px 0}
+  .hs-viewport{overflow-x:auto;flex:none}
+  .hs-track{transform:none!important}
+  .hs-foot{display:none}
   .scroll-progress{display:none}
   .card:hover,.steps li:hover,.ifs-review:hover,.work-col:hover,.stat:hover,.chips li:hover{transform:none}
 }
@@ -402,23 +439,55 @@ details .ans{overflow:hidden}
 <main id="top">
 
 <!-- ============================ HERO ============================ -->
-<div class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="badge">UK 2027 Intake · Applications Open</span>
-      <!-- Keep this headline consistent with your Google, Facebook/Instagram and LinkedIn ad copy -->
-      <h1>Study in the UK in 2027. <span>Start your application today.</span></h1>
-      <p class="sub">Free expert counselling, the right course and university shortlist, and step-by-step support from application to visa and travel.</p>
+<!-- ============================ HERO (scroll-driven) ============================ -->
+<section class="hs" aria-labelledby="hero-h">
+  <div class="hs-stage">
+    <div class="hs-sticky">
+      <div class="hs-copy wrap">
+        <span class="hs-pill">UK 2027 Intake · Applications Open</span>
+        <!-- Keep this headline consistent with your Google, Facebook/Instagram and LinkedIn ad copy -->
+        <h1 id="hero-h">Study in the UK in 2027. <span>Start your application today.</span></h1>
+        <p class="hs-sub">Free expert counselling, the right course and university shortlist, and step-by-step support from application to visa and travel.</p>
+        <div class="hs-ctas">
+          <a class="btn btn-cta" href="#enquire">Get my free study plan <span class="hs-arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="#appointment-choice" data-appointment>Book an appointment</a>
+        </div>
+      </div>
+
+      <div class="hs-viewport" id="heroViewport" role="region" aria-label="Student success stories">
+        <svg class="hs-doodle" width="90" height="70" viewBox="0 0 90 70" fill="none" aria-hidden="true"><path d="M8 6c18 2 30 10 28 26-2 14-14 18-20 14-6-4 0-12 8-9 9 3 18 14 34 18" stroke="#FFC72C" stroke-width="2.4" stroke-linecap="round"/><path d="M68 52l10 5-7 7" stroke="#FFC72C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="hs-track" id="heroTrack"></div>
+      </div>
+
+      <div class="hs-foot wrap">
+        <div class="hs-progress" aria-hidden="true"><span id="heroBar"></span></div>
+        <p class="hs-hint">Scroll to browse student success stories</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hs-stats">
+    <div class="wrap hs-stats-grid">
+      <div><b>2001</b><span>Guiding students since</span></div>
+      <div><b>22</b><span>Study destinations supported</span></div>
+      <div><b>Free</b><span>Counselling for students and parents</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ENQUIRY ============================ -->
+<section class="alt enquire" aria-labelledby="enq-h">
+  <div class="wrap enq-grid">
+    <div class="enq-copy">
+      <p class="eyebrow">Free UK counselling</p>
+      <h2 id="enq-h">Start your UK application today</h2>
+      <p class="lead">Tell us a little about your plans. A counsellor will guide you through universities, courses, scholarships and visa steps.</p>
       <ul class="trust">
         <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FFC72C"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#071C3F" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guiding students abroad since 2001</span></li>
         <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FFC72C"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#071C3F" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Free one-to-one counselling for students and parents</span></li>
         <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FFC72C"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#071C3F" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scholarship, application and visa guidance in one place</span></li>
         <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FFC72C"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#071C3F" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Clear advice on working during and after your studies</span></li>
       </ul>
-      <div class="hero-ctas">
-        <a class="btn btn-cta" href="#appointment-choice" data-appointment>Book an appointment</a>
-        <a class="btn btn-ghost" href="#work">Study &amp; work in the UK</a>
-      </div>
     </div>
 
     <!-- ============================ ENQUIRY FORM ============================ -->
@@ -579,7 +648,7 @@ details .ans{overflow:hidden}
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- ============================ WHY UK ============================ -->
 <section id="why" aria-labelledby="why-h">
@@ -1137,7 +1206,7 @@ var CONFIG = {
     groups.forEach(function (sel) {
       var parentIndex = new Map();
       document.querySelectorAll(sel).forEach(function (el) {
-        if (seen.has(el) || el.hidden || el.closest(".hero")) return;
+        if (seen.has(el) || el.hidden || el.closest(".hs")) return;
         seen.add(el);
         var n = parentIndex.get(el.parentNode) || 0;
         parentIndex.set(el.parentNode, n + 1);
@@ -1212,6 +1281,88 @@ var CONFIG = {
       }
     });
   });
+})();
+</script>
+<script>
+/* Hero: pinned, scroll-driven strip of student success cards.
+   Replace the placeholder entries below with real students only once you have their
+   permission to use their name, photo, university and scholarship details. */
+(function () {
+  var HERO_CARDS = [
+    { name: "Student name", meta: "UK ADMIT 2027", uni: "University name", course: "Course name", award: "Scholarship awarded" },
+    { name: "Student name", meta: "UK ADMIT 2027", uni: "University name", course: "Course name", award: "Scholarship awarded" },
+    { name: "Student name", meta: "UK ADMIT 2027", uni: "University name", course: "Course name", award: "Scholarship awarded" },
+    { name: "Student name", meta: "UK ADMIT 2027", uni: "University name", course: "Course name", award: "Scholarship awarded" },
+    { name: "Student name", meta: "UK ADMIT 2027", uni: "University name", course: "Course name", award: "Scholarship awarded" },
+    { name: "Student name", meta: "UK ADMIT 2027", uni: "University name", course: "Course name", award: "Scholarship awarded" }
+  ];
+
+  var FLAG = '<svg viewBox="0 0 60 30" width="46" height="23" aria-hidden="true" focusable="false"><clipPath id="ukS"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukS)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>';
+  var TOWER = '<svg class="cc-tower" viewBox="0 0 60 120" aria-hidden="true" fill="none" stroke="#7D8BA5" stroke-width="1.6" stroke-linejoin="round"><path d="M16 120V58h28v62"/><path d="M20 58V34h20v24"/><path d="M22 34l8-24 8 24"/><circle cx="30" cy="46" r="8"/><path d="M30 46v-5M30 46l3 2"/><path d="M8 120h44"/></svg>';
+  var PERSON = '<svg class="cc-person" viewBox="0 0 120 130" aria-hidden="true"><circle cx="60" cy="44" r="27" fill="#C3CEDF"/><path d="M12 130c0-34 21-54 48-54s48 20 48 54z" fill="#C3CEDF"/></svg>';
+
+  function cardHTML(c) {
+    return '<article class="cc">' +
+      '<div class="cc-top">' +
+        '<p class="cc-cong">Congratulations</p>' +
+        '<p class="cc-name">' + c.name + '</p>' +
+        '<p class="cc-meta">' + c.meta + '</p>' +
+        '<div class="cc-photo">' + TOWER + PERSON + '</div>' +
+      '</div>' +
+      '<div class="cc-bottom">' +
+        '<p class="cc-uni">' + c.uni + '</p>' +
+        '<div class="cc-row"><p class="cc-course">' + c.course + '</p><span class="cc-flag">' + FLAG + '</span></div>' +
+        '<span class="cc-award">' + c.award + '</span>' +
+      '</div>' +
+    '</article>';
+  }
+
+  var stage = document.querySelector(".hs-stage");
+  var sticky = document.querySelector(".hs-sticky");
+  var vp = document.getElementById("heroViewport");
+  var track = document.getElementById("heroTrack");
+  var bar = document.getElementById("heroBar");
+  if (!stage || !sticky || !vp || !track) return;
+
+  track.innerHTML = HERO_CARDS.map(cardHTML).join("");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; // CSS shows a swipeable row instead
+
+  var cards = Array.prototype.slice.call(track.children);
+  var STICKY_TOP = 72, maxShift = 0, pinned = 1, ticking = false;
+
+  function measure() {
+    maxShift = Math.max(0, track.scrollWidth - vp.clientWidth);
+    pinned = Math.max(1, stage.offsetHeight - sticky.offsetHeight);
+  }
+
+  function update() {
+    ticking = false;
+    // 0 when the pinned strip first locks under the header, 1 when it is released
+    var p = Math.min(1, Math.max(0, (STICKY_TOP - stage.getBoundingClientRect().top) / pinned));
+    var shift = p * maxShift;
+    track.style.transform = "translate3d(" + (-shift) + "px,0,0)";
+    bar.style.width = (p * 100).toFixed(1) + "%";
+
+    // cards nearest the middle of the viewport are full size, the edges recede slightly
+    var centre = vp.clientWidth / 2, reach = vp.clientWidth * 0.5;
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      var cx = c.offsetLeft + c.offsetWidth / 2 - shift;
+      var d = Math.min(1, Math.abs(cx - centre) / reach);
+      c.style.transform = "scale(" + (1 - 0.08 * d).toFixed(3) + ")";
+      c.style.opacity = (1 - 0.3 * d).toFixed(3);
+    }
+  }
+
+  function request() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+
+  measure();
+  update();
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", function () { measure(); request(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); request(); });
 })();
 </script>
 </body>
