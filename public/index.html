@@ -111,7 +111,8 @@ section{padding:56px 0;scroll-margin-top:84px}
 
 /* Carousel: centre card zooms in, the next card arrives from the right */
 .hs-carousel{--cw:clamp(190px,21vw,270px);--gap:calc(var(--cw) * .74);position:relative;width:100%;height:calc(var(--cw) * 4 / 3 * 1.2);margin-top:clamp(18px,3vh,30px);overflow:hidden}
-.hs-cards{position:absolute;inset:0}
+.hs-carousel::before{content:"";position:absolute;left:0;right:0;bottom:4%;height:82%;background:url(assets/uk-skyline.svg) center bottom/min(980px,100%) auto no-repeat;opacity:.24;pointer-events:none;z-index:0}
+.hs-cards{position:absolute;inset:0;z-index:1}
 .hs-slide{position:absolute;left:50%;top:50%;width:var(--cw);aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#8DBBEA,#2F66AE 65%,#1B3F73);box-shadow:0 24px 50px rgba(11,42,91,.22);transform:translate(-50%,-50%) translateX(calc(var(--d,0) * var(--gap))) scale(var(--s,1));opacity:var(--o,1);transition:transform 1.1s cubic-bezier(.22,1,.36,1),opacity 1.1s ease;will-change:transform}
 .hs-slide img{width:100%;height:100%;object-fit:cover;display:block}
 .hs-slide.is-center{box-shadow:0 34px 64px rgba(11,42,91,.3)}

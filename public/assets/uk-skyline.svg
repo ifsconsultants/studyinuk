@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" fill="none" stroke="#1F5FBF" stroke-width="2" stroke-linejoin="round">
+  <!-- Big Ben clock tower -->
+  <rect x="555" y="70" width="90" height="190"/>
+  <path d="M555 70 L600 6 L645 70 Z"/>
+  <circle cx="600" cy="120" r="26"/>
+  <path d="M600 120 V104 M600 120 L614 128"/>
+  <path d="M555 84h90M555 102h90" stroke-width="1"/>
+  <rect x="566" y="180" width="12" height="28" stroke-width="1"/>
+  <rect x="622" y="180" width="12" height="28" stroke-width="1"/>
+  <!-- Palace of Westminster -->
+  <rect x="300" y="200" width="600" height="90"/>
+  <path d="M300 200 h600" />
+  <path d="M300 200 v-18 h14 v18 M330 200 v-18 h14 v18 M360 200 v-18 h14 v18 M390 200 v-18 h14 v18 M420 200 v-18 h14 v18 M450 200 v-18 h14 v18 M480 200 v-18 h14 v18 M510 200 v-18 h14 v18 M690 200 v-18 h14 v18 M720 200 v-18 h14 v18 M750 200 v-18 h14 v18 M780 200 v-18 h14 v18 M810 200 v-18 h14 v18 M840 200 v-18 h14 v18 M870 200 v-18 h14 v18 M900 200 v-18 h14 v18" stroke-width="1.5"/>
+  <!-- Side towers -->
+  <rect x="250" y="140" width="50" height="150"/>
+  <path d="M250 140 L275 96 L300 140 Z"/>
+  <rect x="900" y="150" width="50" height="140"/>
+  <path d="M900 150 L925 108 L950 150 Z"/>
+  <!-- Ground line and windows -->
+  <path d="M120 290 H1080" stroke-width="1.5"/>
+  <g stroke-width="1.2">
+    <rect x="330" y="230" width="16" height="22"/><rect x="370" y="230" width="16" height="22"/><rect x="410" y="230" width="16" height="22"/>
+    <rect x="450" y="230" width="16" height="22"/><rect x="730" y="230" width="16" height="22"/><rect x="770" y="230" width="16" height="22"/>
+    <rect x="810" y="230" width="16" height="22"/><rect x="850" y="230" width="16" height="22"/>
+  </g>
+</svg>
