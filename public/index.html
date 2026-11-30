@@ -91,51 +91,59 @@ section{padding:56px 0;scroll-margin-top:84px}
 @media (min-width:820px){.header-phone .ph-txt{display:block}}
 .site-header .btn{padding:10px 18px;min-height:44px;font-size:.95rem}
 
-/* Hero (scroll-driven, centred) */
-.hs{position:relative;padding:0;overflow-x:clip;background:linear-gradient(180deg,#EAF1FC 0%,var(--bg) 58%,#fff 100%)}
-.hs-stage{position:relative;height:250vh}
-.hs-sticky{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);min-height:540px;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.4vh,22px);padding:18px 0 14px}
-@media (min-width:900px){.hs-stage{height:290vh}}
+/* Hero: fanned photo stack (Donatia style), opens further as you scroll */
+.hs{position:relative;padding:0;overflow-x:clip;background:linear-gradient(180deg,#F7F6FB 0%,#F4F4F8 55%,#fff 100%)}
+.hs-stage{position:relative;height:200vh}
+@media (min-width:900px){.hs-stage{height:230vh}}
+.hs-sticky{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);min-height:560px;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.8vh,16px);padding:10px 0}
 .hs-copy{text-align:center;display:flex;flex-direction:column;align-items:center}
-.hs-copy h1{font-size:clamp(1.9rem,4.2vw,3rem);max-width:24ch;margin-bottom:.3em}
+.hs-pill{display:inline-block;background:#F3E9FB;color:#2B2452;border:1px solid #DCCDF2;padding:6px 16px;border-radius:999px;font-weight:700;font-size:.88rem;margin-bottom:12px}
+.hs-pill::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--accent);vertical-align:middle;box-shadow:0 0 0 0 rgba(255,199,44,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,199,44,0)}100%{box-shadow:0 0 0 0 rgba(255,199,44,0)}}
+.hs-copy h1{font-size:clamp(1.9rem,4.2vw,3rem);max-width:30ch;margin-bottom:.3em}
 .hs-copy h1 span{background:linear-gradient(transparent 60%,rgba(255,199,44,.6) 60%);padding:0 .08em;border-radius:4px}
-.hs-sub{font-size:1.05rem;color:var(--muted);max-width:52ch;margin:0 0 1em}
-.hs-pill{display:inline-block;background:#FFF1C2;color:var(--navy);border:1px solid rgba(230,174,15,.55);padding:6px 16px;border-radius:999px;font-weight:700;font-size:.88rem;margin-bottom:12px}
-.hs-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.hs-ctas .btn{min-height:50px;padding:13px 24px}
-@media (max-width:640px){.hs-ctas{flex-wrap:nowrap;gap:8px}.hs-ctas .btn{padding:12px 14px;font-size:.95rem;min-height:46px;white-space:nowrap}.hs-doodle{display:none}.hs-sub{font-size:1rem}}
-.btn-line{background:#fff;color:var(--navy);border:2px solid var(--navy)}
-.btn-line:hover{background:var(--navy);color:#fff}
-.hs-arrow{display:inline-block;transition:transform .35s var(--ease)}
-.btn-cta:hover .hs-arrow{transform:translateX(4px)}
-.hs-viewport{position:relative;flex:1;min-height:0;display:flex;align-items:center;overflow:hidden}
-.hs-doodle{position:absolute;left:max(4%,calc(50% - 560px));top:-6px;opacity:.9;pointer-events:none}
-.hs-track{display:flex;align-items:center;gap:clamp(14px,2vw,24px);padding:10px 40vw 22px 20px;will-change:transform}
-.hs-foot{display:flex;flex-direction:column;align-items:center;gap:8px}
-.hs-progress{width:min(240px,60vw);height:4px;border-radius:4px;background:var(--line);overflow:hidden}
-.hs-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--accent));border-radius:4px}
-.hs-hint{margin:0;font-size:.85rem;color:var(--muted);font-weight:600}
-.hs-stats{padding:0 0 clamp(40px,6vw,64px)}
-.hs-stats-grid{grid-template-columns:repeat(3,1fr);background:var(--blue-soft);border-radius:20px;padding:26px 10px;text-align:center;display:grid;gap:8px}
-.hs-stats-grid b{display:block;font:700 clamp(1.7rem,4vw,2.4rem) var(--head);color:var(--navy);line-height:1.1}
-.hs-stats-grid span{font-size:.9rem;color:var(--muted);display:block;padding:0 6px}
+.hs-sub{font-size:1.02rem;color:var(--muted);max-width:52ch;margin:0 0 1em}
+.hs-ctas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.hs-btn{display:inline-flex;align-items:center;gap:14px;background:#111827;color:#fff;font:700 1.02rem var(--body);padding:6px 6px 6px 24px;border-radius:999px;min-height:54px;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.hs-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(17,24,39,.28)}
+.hs-btn:active{transform:scale(.97)}
+.hs-btn i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--accent);color:#111827;font-style:normal;font-size:1.15rem;transition:transform .35s var(--ease)}
+.hs-btn:hover i{transform:translateX(3px)}
+.hs-link{display:inline-flex;align-items:center;min-height:54px;padding:0 22px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;text-decoration:none;transition:background .2s,color .2s}
+.hs-link:hover{background:var(--navy);color:#fff}
 
-/* Congratulation cards (modelled on the sample card) */
-.cc{flex:none;width:clamp(200px,19vw,240px);aspect-ratio:10/11;background:#fff;border:1px solid var(--line);border-radius:24px;padding:10px;display:flex;flex-direction:column;box-shadow:0 22px 46px rgba(11,42,91,.16);transform-origin:50% 60%;will-change:transform}
-.cc-top{flex:1;min-height:0;background:#F2F4F8;border-radius:17px;padding:16px 12px 0;text-align:center;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center}
-.cc-cong{margin:0;font:700 clamp(1.25rem,2.1vw,1.6rem)/1.1 var(--body);color:#111827}
-.cc-name{margin:6px 0 0;font:700 clamp(.98rem,1.5vw,1.1rem)/1.2 var(--body);color:#111827}
-.cc-meta{margin:6px 0 0;font:600 .72rem/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#374151}
-.cc-photo{position:relative;flex:1;min-height:0;width:calc(100% + 24px);margin:8px -12px 0;overflow:hidden}
-.cc-tower{position:absolute;left:8%;bottom:8%;height:82%;width:auto;opacity:.5}
-.cc-person{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);height:94%;width:auto}
-.cc-bottom{padding:12px 6px 6px;display:grid;gap:8px}
-.cc-uni{margin:0;font:700 .98rem/1.2 var(--body);color:var(--navy)}
-.cc-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.cc-course{margin:0;font-size:.92rem;color:#111827;line-height:1.25}
-.cc-flag{flex:none;display:block}
-.cc-flag svg{width:46px;height:auto;display:block;border-radius:4px;border:1px solid #111827}
-.cc-award{justify-self:start;background:#DDEBFB;color:var(--navy);font-weight:700;font-size:.84rem;padding:5px 12px;border-radius:999px}
+/* Fan of photo cards */
+.hs-fan{--p:1;--sx:150px;position:relative;width:min(640px,100%);height:clamp(250px,38vh,330px);margin:0 auto;flex:none}
+@media (max-width:640px){.hs-fan{--sx:88px;height:240px}}
+.hs-card{position:absolute;bottom:0;left:0;right:0;margin:0 auto;width:clamp(160px,17vw,205px);aspect-ratio:3/4;border-radius:24px;overflow:hidden;box-shadow:0 26px 52px rgba(11,42,91,.22);transform-origin:50% 100%;will-change:transform}
+.hs-left{z-index:1;transform:translate(calc(var(--p) * var(--sx) * -1),calc(var(--p) * 18px)) rotate(calc(var(--p) * -12deg))}
+.hs-right{z-index:1;transform:translate(calc(var(--p) * var(--sx)),calc(var(--p) * 18px)) rotate(calc(var(--p) * 12deg))}
+.hs-mid{z-index:2;transform:translateY(calc(var(--p) * -10px)) scale(calc(0.94 + var(--p) * 0.06))}
+.hs-ph{position:absolute;inset:0}
+.hs-left .hs-ph{background:radial-gradient(circle at 30% 30%,#A6D98A,transparent 45%),linear-gradient(160deg,#5E9E5A,#1F5A3C)}
+.hs-right .hs-ph{background:radial-gradient(circle at 70% 20%,#fff 0,transparent 22%),linear-gradient(170deg,#8CC4EE,#3B7FC4 58%,#2C6B3A)}
+.hs-mid .hs-ph{background:radial-gradient(circle at 60% 18%,#fff 0,transparent 18%),linear-gradient(180deg,#8DBBEA 0%,#2F66AE 62%,#1B3F73 100%)}
+.hs-person{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);width:62%;height:auto}
+.hs-glass{position:absolute;left:10px;right:10px;bottom:10px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;text-align:left}
+.hs-glass b{display:block;font:700 1rem var(--body);margin-bottom:2px}
+.hs-glass span{font-size:.82rem;opacity:.95}
+.hs-doodle{position:absolute;pointer-events:none;opacity:var(--p)}
+.hs-doodle-a{left:-2%;top:-4%;width:96px}
+.hs-doodle-b{right:-1%;top:6%;width:64px}
+@media (max-width:640px){.hs-doodle{display:none}}
+
+.hs-foot{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hs-progress{width:min(220px,60vw);height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.hs-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8E7BD6,var(--accent));border-radius:4px}
+.hs-hint{margin:0;font-size:.84rem;color:var(--muted);font-weight:600}
+
+/* Lavender stats bar */
+.hs-stats{padding:clamp(20px,3vw,36px) 0 clamp(48px,6vw,72px)}
+.hs-stats-grid{background:#DCD3F6;border-radius:28px;padding:clamp(22px,3.5vw,34px) 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.hs-stats-grid b{display:block;font:700 clamp(1.8rem,4.2vw,2.6rem) var(--head);color:var(--navy);line-height:1.1}
+.hs-stats-grid span{display:block;font-size:.92rem;color:#3B3766;padding:0 6px;margin-top:4px}
+
+@media (max-width:640px){.hs-ctas{flex-direction:column;gap:6px;width:100%}.hs-btn{width:100%;justify-content:space-between;padding:5px 5px 5px 22px;font-size:1rem}.hs-btn i{width:40px;height:40px}.hs-link{min-height:44px;border:0;background:none;color:var(--navy);text-decoration:underline;text-underline-offset:3px;font-size:.95rem}.hs-link:hover{background:none;color:var(--blue)}.hs-sub{font-size:1rem}}
 
 /* Enquiry section */
 .enq-grid{display:grid;gap:36px;align-items:start}
@@ -343,8 +351,6 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}
 .motion .form-card{animation:rise-card 1s .2s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
 @keyframes rise-card{from{opacity:0;transform:translateY(40px) scale(.97)}}
-.hs-copy h1 span{animation:sheen 6s linear infinite}
-@keyframes sheen{to{background-position:-200% 0}}
 .trust li svg{transition:transform .4s var(--ease-spring)}
 .trust li:hover svg{transform:scale(1.2) rotate(-8deg)}
 
@@ -400,8 +406,6 @@ details .ans{overflow:hidden}
   .hs-pill::before,.wa::after,.hs-copy h1 span{animation:none}
   .hs-stage{height:auto}
   .hs-sticky{position:static;height:auto;min-height:0;padding:56px 0}
-  .hs-viewport{overflow-x:auto;flex:none}
-  .hs-track{transform:none!important}
   .hs-foot{display:none}
   .scroll-progress{display:none}
   .card:hover,.steps li:hover,.ifs-review:hover,.work-col:hover,.stat:hover,.chips li:hover{transform:none}
@@ -439,7 +443,7 @@ details .ans{overflow:hidden}
 <main id="top">
 
 <!-- ============================ HERO ============================ -->
-<!-- ============================ HERO (scroll-driven) ============================ -->
+<!-- ============================ HERO (fanned photo stack, opens on scroll) ============================ -->
 <section class="hs" aria-labelledby="hero-h">
   <div class="hs-stage">
     <div class="hs-sticky">
@@ -449,19 +453,30 @@ details .ans{overflow:hidden}
         <h1 id="hero-h">Study in the UK in 2027. <span>Start your application today.</span></h1>
         <p class="hs-sub">Free expert counselling, the right course and university shortlist, and step-by-step support from application to visa and travel.</p>
         <div class="hs-ctas">
-          <a class="btn btn-cta" href="#enquire">Get my free study plan <span class="hs-arrow" aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-line" href="#appointment-choice" data-appointment>Book an appointment</a>
+          <a class="hs-btn" href="#enquire">Get my free study plan <i aria-hidden="true">&rarr;</i></a>
+          <a class="hs-link" href="#appointment-choice" data-appointment>Book an appointment</a>
         </div>
       </div>
 
-      <div class="hs-viewport" id="heroViewport" role="region" aria-label="Student success stories">
-        <svg class="hs-doodle" width="90" height="70" viewBox="0 0 90 70" fill="none" aria-hidden="true"><path d="M8 6c18 2 30 10 28 26-2 14-14 18-20 14-6-4 0-12 8-9 9 3 18 14 34 18" stroke="#FFC72C" stroke-width="2.4" stroke-linecap="round"/><path d="M68 52l10 5-7 7" stroke="#FFC72C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div class="hs-track" id="heroTrack"></div>
+      <div class="hs-fan" id="heroFan">
+        <svg class="hs-doodle hs-doodle-a" viewBox="0 0 110 90" aria-hidden="true" fill="none"><path d="M14 8c-10 14 2 30 18 26 14-3 10-18-2-14-9 3-6 16 6 22 14 7 34 6 46 22" stroke="#FFC72C" stroke-width="2.6" stroke-linecap="round"/><path d="M80 66l16 6-8 13" stroke="#FFC72C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="hs-doodle hs-doodle-b" viewBox="0 0 70 60" aria-hidden="true" fill="none"><path d="M18 40c-8-6-6-18 4-18 4-10 20-10 22 2 10 0 14 14 6 20-4 4-12 4-16 0-4 6-14 6-16-4z" stroke="#1F5FBF" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        <!-- Replace each gradient panel with a student photo (<img> with object-fit:cover) when you have permission to use it -->
+        <div class="hs-card hs-left" aria-hidden="true"><div class="hs-ph"></div></div>
+        <div class="hs-card hs-right" aria-hidden="true"><div class="hs-ph"></div></div>
+        <div class="hs-card hs-mid">
+          <div class="hs-ph"></div>
+          <svg class="hs-person" viewBox="0 0 120 130" aria-hidden="true"><circle cx="60" cy="44" r="27" fill="rgba(255,255,255,.28)"/><path d="M12 130c0-34 21-54 48-54s48 20 48 54z" fill="rgba(255,255,255,.28)"/></svg>
+          <div class="hs-glass">
+            <b>Congratulations</b>
+            <span>Student name · University name</span>
+          </div>
+        </div>
       </div>
 
       <div class="hs-foot wrap">
         <div class="hs-progress" aria-hidden="true"><span id="heroBar"></span></div>
-        <p class="hs-hint">Scroll to browse student success stories</p>
+        <p class="hs-hint">Scroll to see more</p>
       </div>
     </div>
   </div>
@@ -1284,74 +1299,28 @@ var CONFIG = {
 })();
 </script>
 <script>
-/* Hero: pinned, scroll-driven strip of student success cards.
-   Replace the placeholder entries below with real students only once you have their
-   permission to use their name, photo, university and scholarship details. */
+/* Hero: the photo fan starts mostly open and spreads further as the visitor scrolls.
+   Edit the card content in the markup above. Reduced-motion visitors keep the fully open fan. */
 (function () {
-  var HERO_CARDS = [
-    { name: "Student name", meta: "UK ADMIT 2027", uni: "University name", course: "Course name", award: "Scholarship awarded" },
-    { name: "Student name", meta: "UK ADMIT 2027", uni: "University name", course: "Course name", award: "Scholarship awarded" },
-    { name: "Student name", meta: "UK ADMIT 2027", uni: "University name", course: "Course name", award: "Scholarship awarded" },
-    { name: "Student name", meta: "UK ADMIT 2027", uni: "University name", course: "Course name", award: "Scholarship awarded" },
-    { name: "Student name", meta: "UK ADMIT 2027", uni: "University name", course: "Course name", award: "Scholarship awarded" },
-    { name: "Student name", meta: "UK ADMIT 2027", uni: "University name", course: "Course name", award: "Scholarship awarded" }
-  ];
+  var fan = document.getElementById("heroFan"),
+      stage = document.querySelector(".hs-stage"),
+      sticky = document.querySelector(".hs-sticky"),
+      bar = document.getElementById("heroBar");
+  if (!fan || !stage || !sticky || !bar) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  var FLAG = '<svg viewBox="0 0 60 30" width="46" height="23" aria-hidden="true" focusable="false"><clipPath id="ukS"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukS)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>';
-  var TOWER = '<svg class="cc-tower" viewBox="0 0 60 120" aria-hidden="true" fill="none" stroke="#7D8BA5" stroke-width="1.6" stroke-linejoin="round"><path d="M16 120V58h28v62"/><path d="M20 58V34h20v24"/><path d="M22 34l8-24 8 24"/><circle cx="30" cy="46" r="8"/><path d="M30 46v-5M30 46l3 2"/><path d="M8 120h44"/></svg>';
-  var PERSON = '<svg class="cc-person" viewBox="0 0 120 130" aria-hidden="true"><circle cx="60" cy="44" r="27" fill="#C3CEDF"/><path d="M12 130c0-34 21-54 48-54s48 20 48 54z" fill="#C3CEDF"/></svg>';
-
-  function cardHTML(c) {
-    return '<article class="cc">' +
-      '<div class="cc-top">' +
-        '<p class="cc-cong">Congratulations</p>' +
-        '<p class="cc-name">' + c.name + '</p>' +
-        '<p class="cc-meta">' + c.meta + '</p>' +
-        '<div class="cc-photo">' + TOWER + PERSON + '</div>' +
-      '</div>' +
-      '<div class="cc-bottom">' +
-        '<p class="cc-uni">' + c.uni + '</p>' +
-        '<div class="cc-row"><p class="cc-course">' + c.course + '</p><span class="cc-flag">' + FLAG + '</span></div>' +
-        '<span class="cc-award">' + c.award + '</span>' +
-      '</div>' +
-    '</article>';
-  }
-
-  var stage = document.querySelector(".hs-stage");
-  var sticky = document.querySelector(".hs-sticky");
-  var vp = document.getElementById("heroViewport");
-  var track = document.getElementById("heroTrack");
-  var bar = document.getElementById("heroBar");
-  if (!stage || !sticky || !vp || !track) return;
-
-  track.innerHTML = HERO_CARDS.map(cardHTML).join("");
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; // CSS shows a swipeable row instead
-
-  var cards = Array.prototype.slice.call(track.children);
-  var STICKY_TOP = 72, maxShift = 0, pinned = 1, ticking = false;
+  var STICKY_TOP = 72, pinned = 1, ticking = false;
 
   function measure() {
-    maxShift = Math.max(0, track.scrollWidth - vp.clientWidth);
     pinned = Math.max(1, stage.offsetHeight - sticky.offsetHeight);
   }
 
   function update() {
     ticking = false;
-    // 0 when the pinned strip first locks under the header, 1 when it is released
+    // 0 when the pinned section locks under the header, 1 when it is released
     var p = Math.min(1, Math.max(0, (STICKY_TOP - stage.getBoundingClientRect().top) / pinned));
-    var shift = p * maxShift;
-    track.style.transform = "translate3d(" + (-shift) + "px,0,0)";
+    fan.style.setProperty("--p", (0.8 + 0.2 * p).toFixed(3)); // starts 80% open, opens fully
     bar.style.width = (p * 100).toFixed(1) + "%";
-
-    // cards nearest the middle of the viewport are full size, the edges recede slightly
-    var centre = vp.clientWidth / 2, reach = vp.clientWidth * 0.5;
-    for (var i = 0; i < cards.length; i++) {
-      var c = cards[i];
-      var cx = c.offsetLeft + c.offsetWidth / 2 - shift;
-      var d = Math.min(1, Math.abs(cx - centre) / reach);
-      c.style.transform = "scale(" + (1 - 0.08 * d).toFixed(3) + ")";
-      c.style.opacity = (1 - 0.3 * d).toFixed(3);
-    }
   }
 
   function request() {
@@ -1362,7 +1331,6 @@ var CONFIG = {
   update();
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", function () { measure(); request(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); request(); });
 })();
 </script>
 </body>
