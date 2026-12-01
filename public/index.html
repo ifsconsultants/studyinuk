@@ -261,8 +261,12 @@ details .ans p:last-child{margin:0}
 footer{background:var(--navy-deep);color:#C9D6EE;padding:44px 0 28px;font-size:.95rem}
 footer a{color:#fff}
 .foot{display:grid;gap:28px}
+.foot-simple{display:flex;flex-direction:column;gap:24px}
+@media (min-width:800px){.foot-simple{flex-direction:row;justify-content:space-between;align-items:flex-start}}
 .foot-simple p{margin:0 0 12px}
 .foot-simple h3{margin-bottom:10px}
+.foot-contact{text-align:left}
+@media (min-width:800px){.foot-contact{text-align:right}}
 @media (min-width:800px){.foot{grid-template-columns:1.3fr 1fr 1fr}}
 footer h3{color:#fff;font-size:1.05rem}
 footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}
@@ -849,13 +853,17 @@ details .ans{overflow:hidden}
 <footer>
   <div class="wrap">
     <div class="foot-simple">
-      <h3>IFS Consultants Pvt Ltd</h3>
-      <p>Study abroad guidance since 2001.<br>Head office: Visakhapatnam, Andhra Pradesh, India.</p>
-      <p>
-        Phone: <a href="tel:+917036319256">+91 70363 19256</a><br>
-        Email: <a href="mailto:info@ifsconsultants.in">info@ifsconsultants.in</a><br>
-        Instagram: <a href="https://www.instagram.com/ifs_consultants/" target="_blank" rel="noopener">@ifs_consultants</a>
-      </p>
+      <div class="foot-brand">
+        <h3>IFS Consultants Pvt Ltd</h3>
+        <p>Study abroad guidance since 2001.<br>Head office: Visakhapatnam, Andhra Pradesh, India.</p>
+      </div>
+      <div class="foot-contact">
+        <p>
+          Phone: <a href="tel:+917036319256">+91 70363 19256</a><br>
+          Email: <a href="mailto:info@ifsconsultants.in">info@ifsconsultants.in</a><br>
+          Instagram: <a href="https://www.instagram.com/ifs_consultants/" target="_blank" rel="noopener">@ifs_consultants</a>
+        </p>
+      </div>
     </div>
   </div>
 </footer>
