@@ -183,6 +183,11 @@ input:focus,select:focus{border-color:var(--blue);outline:3px solid rgba(31,95,1
 .uni-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
 @media (min-width:700px){.uni-grid{grid-template-columns:repeat(4,1fr)}}
 .uni-grid .ph{height:84px}
+.uni-types{display:grid;gap:12px;margin-top:20px}
+.uni-type{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:16px 18px;box-shadow:0 2px 8px rgba(11,42,91,.05)}
+.uni-type h3{margin:0 0 4px;font-size:1.05rem}
+.uni-desc{margin:0 0 6px;color:var(--ink);font-size:1rem}
+.uni-eg{margin:0;color:var(--muted);font-size:.95rem}
 .split{display:grid;gap:36px}
 @media (min-width:900px){.split{grid-template-columns:1fr 1fr;gap:56px}}
 
@@ -663,10 +668,31 @@ details .ans{overflow:hidden}
     </div>
     <div>
       <p class="eyebrow">Universities</p>
-      <h2>Partner universities</h2>
+      <h2>Type of Universities</h2>
       <p class="lead">We work with a range of UK universities across England, Scotland, Wales and Northern Ireland.</p>
-      
+      <div class="uni-types">
+        <article class="uni-type">
+          <h3>Russell Group (24)</h3>
+          <p class="uni-desc">Receives two-thirds of all UK university research funding.</p>
+          <p class="uni-eg">Glasgow, Warwick, Edinburgh, Leeds and many more…</p>
+        </article>
+        <article class="uni-type">
+          <h3>Red Brick Universities</h3>
+          <p class="uni-desc">Research-intensive institutions offering a broad range of subjects.</p>
+          <p class="uni-eg">Birmingham, Sheffield, Liverpool and many more…</p>
+        </article>
+        <article class="uni-type">
+          <h3>Specialist Universities</h3>
+          <p class="uni-desc">Institutions focused more on a single discipline.</p>
+          <p class="uni-eg">London Business School (Finance and Business) · Cranfield University (Aerospace and Engineering) · Harper Adams University (Agriculture)</p>
+        </article>
+        <article class="uni-type">
+          <h3>Modern Universities</h3>
+          <p class="uni-desc">Institutions focused on applied learning and industry placements.</p>
+          <p class="uni-eg">Coventry, Northumbria, Nottingham Trent and many more…</p>
+        </article>
       </div>
+    </div>
 </div>
   <div class="wrap center" style="margin-top:36px"><a class="btn btn-cta" href="#enquire" data-cta="courses">Get My Course Shortlist</a></div>
 </section>
