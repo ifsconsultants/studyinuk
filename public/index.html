@@ -261,6 +261,8 @@ details .ans p:last-child{margin:0}
 footer{background:var(--navy-deep);color:#C9D6EE;padding:44px 0 28px;font-size:.95rem}
 footer a{color:#fff}
 .foot{display:grid;gap:28px}
+.foot-simple p{margin:0 0 12px}
+.foot-simple h3{margin-bottom:10px}
 @media (min-width:800px){.foot{grid-template-columns:1.3fr 1fr 1fr}}
 footer h3{color:#fff;font-size:1.05rem}
 footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}
@@ -846,30 +848,15 @@ details .ans{overflow:hidden}
 <!-- ============================ FOOTER ============================ -->
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <div>
-        <h3>IFS Consultants Pvt Ltd</h3>
-        <p>Study abroad guidance since 2001.<br>Head office: Visakhapatnam, Andhra Pradesh, India.</p>
-        
-        <p>
+    <div class="foot-simple">
+      <h3>IFS Consultants Pvt Ltd</h3>
+      <p>Study abroad guidance since 2001.<br>Head office: Visakhapatnam, Andhra Pradesh, India.</p>
+      <p>
         Phone: <a href="tel:+917036319256">+91 70363 19256</a><br>
-        Email: <a href="mailto:info@ifsconsultants.in">info@ifsconsultants.in</a></p>
-      </div>
-      <div>
-        <h3>Connect with IFS</h3><ul><li><a href="https://ifsconsultants.in/">IFS website</a></li><li><a href="https://in.linkedin.com/company/ifsconsultants">LinkedIn</a></li></ul>
-      </div>
-      <div>
-        <h3>Legal</h3>
-        
-        <ul>
-          <li><a href="https://ifsconsultants.in/privacy-policy/" id="privacy">Privacy Policy</a></li>
-          <li><a href="https://ifsconsultants.in/termsandconditions/">Terms &amp; Conditions</a></li>
-          
-          <li><a href="#" id="cookieSettings">Cookie settings</a></li>
-        </ul>
-      </div>
+        Email: <a href="mailto:info@ifsconsultants.in">info@ifsconsultants.in</a><br>
+        Instagram: <a href="https://www.instagram.com/ifs_consultants/" target="_blank" rel="noopener">@ifs_consultants</a>
+      </p>
     </div>
-    <p class="legal">© <span id="year">2026</span> IFS Consultants Pvt Ltd. All rights reserved. IFS Consultants is an independent education consultancy and is not part of the UK government. Information on this page is general guidance, not immigration advice. Admission, scholarship and visa decisions are made by universities and UK Visas and Immigration; no outcome is guaranteed. Immigration rules can change.</p>
   </div>
 </footer>
 
@@ -918,7 +905,6 @@ var CONFIG = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
-  $("year").textContent = new Date().getFullYear();
 
   /* ---------- UTM / click-ID capture (first touch kept for the session) ---------- */
   var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid", "li_fat_id"];
@@ -978,7 +964,6 @@ var CONFIG = {
   if (choice === "yes") loadTags(); else if (choice !== "no") banner.hidden = false;
   $("consentYes").addEventListener("click", function () { store.set("ifs_consent", "yes"); banner.hidden = true; loadTags(); });
   $("consentNo").addEventListener("click", function () { store.set("ifs_consent", "no"); banner.hidden = true; if (tagsLoaded) location.reload(); });
-  $("cookieSettings").addEventListener("click", function (e) { e.preventDefault(); banner.hidden = false; $("consentYes").focus(); });
 
   /* ---------- Sticky mobile CTA: hide while the form is on screen ---------- */
   var sticky = $("stickyCta");
