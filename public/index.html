@@ -916,7 +916,9 @@ details .ans{overflow:hidden}
 var CONFIG = {
   /* TRACKING IDs: tags load only after cookie consent. Leave "" to disable. */
   googleAdsId: "",              // e.g. "AW-123456789"
-  googleAdsConversionLabel: "", // e.g. "AbCdEfGhIjKlMnOp" (lead conversion action)
+  googleAdsConversionLabel: "", // e.g. "AbCdEfGhIjKlMnOp" (form submit conversion action)
+  googleAdsCallLabel: "",       // conversion action for clicks on the Call button
+  googleAdsWhatsAppLabel: "",   // conversion action for clicks on the WhatsApp button
   metaPixelId: "",              // e.g. "123456789012345"
   linkedInPartnerId: "",        // e.g. "1234567"
   linkedInConversionId: ""      // e.g. "12345678" (lead conversion)
@@ -973,15 +975,34 @@ var CONFIG = {
     }
   }
   /* CONVERSION EVENT: fires once on successful form submission */
-  function fireConversion() {
+  function fireConversion(lead) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: "lead_form_submit", lead_channel: ch });
     if (!tagsLoaded) return;
-    if (window.gtag && CONFIG.googleAdsId && CONFIG.googleAdsConversionLabel)
+    if (window.gtag && CONFIG.googleAdsId && CONFIG.googleAdsConversionLabel) {
+      // Enhanced conversions: gtag.js hashes these values before sending. Email is lower-cased, phone is E.164.
+      var userData = {};
+      if (lead && lead.email) userData.email = String(lead.email).trim().toLowerCase();
+      if (lead && lead.phone_full) userData.phone_number = lead.phone_full;
+      if (userData.email || userData.phone_number) window.gtag("set", "user_data", userData);
       window.gtag("event", "conversion", { send_to: CONFIG.googleAdsId + "/" + CONFIG.googleAdsConversionLabel });
+    }
     if (window.fbq && CONFIG.metaPixelId) window.fbq("track", "Lead");
     if (window.lintrk && CONFIG.linkedInConversionId) window.lintrk("track", { conversion_id: Number(CONFIG.linkedInConversionId) });
   }
+
+  /* CLICK EVENTS: Call and WhatsApp buttons in the support dock */
+  function trackClick(name, label, metaEvent) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: name });
+    if (!tagsLoaded) return;
+    if (window.gtag && CONFIG.googleAdsId && label)
+      window.gtag("event", "conversion", { send_to: CONFIG.googleAdsId + "/" + label, transport_type: "beacon" });
+    if (window.fbq && CONFIG.metaPixelId && metaEvent) window.fbq("track", metaEvent);
+  }
+  var callBtn = document.querySelector(".sd-call"), waClickBtn = document.querySelector(".sd-wa");
+  if (callBtn) callBtn.addEventListener("click", function () { trackClick("call_click", CONFIG.googleAdsCallLabel, "Contact"); });
+  if (waClickBtn) waClickBtn.addEventListener("click", function () { trackClick("whatsapp_click", CONFIG.googleAdsWhatsAppLabel, "Contact"); });
 
   /* ---------- Consent banner ---------- */
   var banner = $("consentBanner"), choice = store.get("ifs_consent");
@@ -1089,7 +1110,7 @@ var CONFIG = {
         .then(function (r) {
           if (!r.ok) throw new Error("error " + r.status);
           try { showSuccess(requestedTime); } catch (err) { $("formWrap").hidden = true; $("formSuccess").hidden = false; }
-          try { fireConversion(); } catch (err) { /* tracking must never block the thank-you */ }
+          try { fireConversion(data); } catch (err) { /* tracking must never block the thank-you */ }
         })
         .catch(function (err) { fail(err && err.message ? err.message : "network error"); });
     } catch (err) {
