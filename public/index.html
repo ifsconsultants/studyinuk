@@ -1000,8 +1000,11 @@ var CONFIG = {
       window.gtag("event", "conversion", { send_to: CONFIG.googleAdsId + "/" + label, transport_type: "beacon" });
     if (window.fbq && CONFIG.metaPixelId && metaEvent) window.fbq("track", metaEvent);
   }
-  var callBtn = document.querySelector(".sd-call"), waClickBtn = document.querySelector(".sd-wa");
-  if (callBtn) callBtn.addEventListener("click", function () { trackClick("call_click", CONFIG.googleAdsCallLabel, "Contact"); });
+  /* every tel: link (dock, header, footer, thank-you message) counts as a call click */
+  document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+    a.addEventListener("click", function () { trackClick("call_click", CONFIG.googleAdsCallLabel, "Contact"); });
+  });
+  var waClickBtn = document.querySelector(".sd-wa");
   if (waClickBtn) waClickBtn.addEventListener("click", function () { trackClick("whatsapp_click", CONFIG.googleAdsWhatsAppLabel, "Contact"); });
 
   /* ---------- Consent banner ---------- */
